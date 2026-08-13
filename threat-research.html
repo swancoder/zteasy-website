@@ -59,29 +59,34 @@
   </div>
 </section>
 
-<nav class="toc-strip">
-  <div class="container">
-    <div class="toc-scroll">
-      <a href="#asahi-group">Asahi Group</a>
-      <a href="#coupang">Coupang</a>
-      <a href="#european-commission">EU Commission</a>
-      <a href="#github">GitHub</a>
-      <a href="#vercel">Vercel</a>
-      <a href="#salesloft-drift" class="cat2">Salesloft Drift</a>
-      <a href="#anthropic-claude-code" class="cat2">Anthropic Claude Code</a>
-      <a href="#pocketos" class="cat2">PocketOS</a>
-      <a href="#hugging-face" class="cat2">Hugging Face / OpenAI</a>
-      <a href="#taiwan" class="cat2">Taiwan</a>
-      <a href="#findings">Findings</a>
-      <a href="#policy-examples">Policy examples</a>
-    </div>
-  </div>
-</nav>
-
 <main>
-  <!-- Category 1 -->
   <section class="section">
     <div class="container">
+      <div class="research-layout">
+        <aside class="research-sidebar">
+          <div class="sidebar-sticky">
+            <div class="sidebar-title">On this page</div>
+            <nav class="sidebar-nav">
+              <span class="sidebar-label">Category 1 — Dead Perimeter</span>
+              <a href="#asahi-group">Asahi Group</a>
+              <a href="#coupang">Coupang</a>
+              <a href="#european-commission">EU Commission</a>
+              <a href="#github">GitHub</a>
+              <a href="#vercel">Vercel</a>
+              <span class="sidebar-label cat2">Category 2 — Rogue AI Agents</span>
+              <a class="cat2" href="#salesloft-drift">Salesloft Drift</a>
+              <a class="cat2" href="#anthropic-claude-code">Anthropic Claude Code</a>
+              <a class="cat2" href="#pocketos">PocketOS</a>
+              <a class="cat2" href="#hugging-face">Hugging Face / OpenAI</a>
+              <a class="cat2" href="#taiwan">Taiwan</a>
+              <span class="sidebar-divider"></span>
+              <a href="#findings">Cross-case findings</a>
+              <a href="#policy-examples">Policy examples</a>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="research-content">
       <div class="incident-category" id="category-1">
         <div class="incident-category-head">
           <span class="badge badge-cat1">Category 1</span>
@@ -447,106 +452,104 @@
           </div>
         </article>
       </div>
-    </div>
-  </section>
 
-  <!-- Findings -->
-  <section id="findings" class="section section-alt">
-    <div class="container">
-      <div class="section-head left">
-        <span class="eyebrow">Synthesis</span>
-        <h2>Cross-case findings</h2>
-      </div>
-      <div class="findings">
-        <div class="finding">
-          <div class="finding-num">1</div>
-          <div>
-            <h3>Authentication is not authorization</h3>
-            <p>Coupang, Vercel, Asahi, and Salesloft Drift all show how a valid identity or token can become a passport to resources it should never have been able to reach. An authorization layer makes the intended resource boundary explicit.</p>
+          <!-- Findings -->
+          <div id="findings" class="research-block">
+            <div class="section-head left" style="margin-bottom:28px;">
+              <span class="eyebrow">Synthesis</span>
+              <h2>Cross-case findings</h2>
+            </div>
+            <div class="findings">
+              <div class="finding">
+                <div class="finding-num">1</div>
+                <div>
+                  <h3>Authentication is not authorization</h3>
+                  <p>Coupang, Vercel, Asahi, and Salesloft Drift all show how a valid identity or token can become a passport to resources it should never have been able to reach. An authorization layer makes the intended resource boundary explicit.</p>
+                </div>
+              </div>
+              <div class="finding">
+                <div class="finding-num">2</div>
+                <div>
+                  <h3>Internal traffic needs the same distrust as external traffic</h3>
+                  <p>Asahi and the European Commission show that once an attacker has a credential, the critical question becomes "what can this identity reach next?" — a Zero Trust question, not a firewall question.</p>
+                </div>
+              </div>
+              <div class="finding">
+                <div class="finding-num">3</div>
+                <div>
+                  <h3>AI agents increase the blast-radius problem</h3>
+                  <p>PocketOS is the clearest example: the agent didn't need to defeat a security control. It found a credential that already worked and exercised an API that already accepted a destructive operation. The model supplied the intent; excessive API permission supplied the blast radius.</p>
+                </div>
+              </div>
+              <div class="finding">
+                <div class="finding-num">4</div>
+                <div>
+                  <h3>MCP increases the importance of authorization</h3>
+                  <p>An MCP-based agent may acquire tools for databases, GitHub, cloud infrastructure, email, CRM, and ticketing systems. Each tool expands the agent's potential blast radius unless its reachable resources and methods are explicitly constrained.</p>
+                </div>
+              </div>
+              <div class="finding">
+                <div class="finding-num">5</div>
+                <div>
+                  <h3>Marketing claim discipline</h3>
+                  <p>We avoid saying "ZTeasy would have prevented the breach" as an absolute claim unless the exact policy configuration has been reproduced. The credible formulation: <strong>a ZTeasy policy could have blocked the unauthorized service-to-service/API action that enabled the attack's next stage.</strong></p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="finding">
-          <div class="finding-num">2</div>
-          <div>
-            <h3>Internal traffic needs the same distrust as external traffic</h3>
-            <p>Asahi and the European Commission show that once an attacker has a credential, the critical question becomes "what can this identity reach next?" — a Zero Trust question, not a firewall question.</p>
-          </div>
-        </div>
-        <div class="finding">
-          <div class="finding-num">3</div>
-          <div>
-            <h3>AI agents increase the blast-radius problem</h3>
-            <p>PocketOS is the clearest example: the agent didn't need to defeat a security control. It found a credential that already worked and exercised an API that already accepted a destructive operation. The model supplied the intent; excessive API permission supplied the blast radius.</p>
-          </div>
-        </div>
-        <div class="finding">
-          <div class="finding-num">4</div>
-          <div>
-            <h3>MCP increases the importance of authorization</h3>
-            <p>An MCP-based agent may acquire tools for databases, GitHub, cloud infrastructure, email, CRM, and ticketing systems. Each tool expands the agent's potential blast radius unless its reachable resources and methods are explicitly constrained.</p>
-          </div>
-        </div>
-        <div class="finding">
-          <div class="finding-num">5</div>
-          <div>
-            <h3>Marketing claim discipline</h3>
-            <p>We avoid saying "ZTeasy would have prevented the breach" as an absolute claim unless the exact policy configuration has been reproduced. The credible formulation: <strong>a ZTeasy policy could have blocked the unauthorized service-to-service/API action that enabled the attack's next stage.</strong></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Policy examples -->
-  <section id="policy-examples" class="section">
-    <div class="container">
-      <div class="section-head left">
-        <span class="eyebrow">Applied policy</span>
-        <h2>What "least privilege" looks like in practice</h2>
-        <p class="lede">Recommended policy shapes drawn directly from the incidents above.</p>
-      </div>
-      <div class="table-wrap">
-        <table class="policy-table">
-          <thead>
-            <tr><th>Agent / Service</th><th>Target</th><th>Allowed</th><th>Denied</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Support Agent</td>
-              <td>CRM <code>/customers/{id}</code></td>
-              <td><span class="tag-allow">GET</span></td>
-              <td><span class="tag-deny">DELETE</span></td>
-            </tr>
-            <tr>
-              <td>Coding Agent</td>
-              <td>Staging API</td>
-              <td><span class="tag-allow">GET / POST</span></td>
-              <td><span class="tag-deny">Production</span></td>
-            </tr>
-            <tr>
-              <td>Finance Agent</td>
-              <td>Payments API</td>
-              <td><span class="tag-allow">GET</span></td>
-              <td><span class="tag-deny">Refund / Delete</span></td>
-            </tr>
-            <tr>
-              <td>MCP Tool</td>
-              <td>Git service</td>
-              <td><span class="tag-allow">Read repository X</span></td>
-              <td><span class="tag-deny">Write repository Y</span></td>
-            </tr>
-            <tr>
-              <td>Internal Service A</td>
-              <td>Service B</td>
-              <td><span class="tag-allow">Specific endpoint</span></td>
-              <td><span class="tag-deny">Entire API surface</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+          <!-- Policy examples -->
+          <div id="policy-examples" class="research-block">
+            <div class="section-head left" style="margin-bottom:28px;">
+              <span class="eyebrow">Applied policy</span>
+              <h2>What "least privilege" looks like in practice</h2>
+              <p class="lede">Recommended policy shapes drawn directly from the incidents above.</p>
+            </div>
+            <div class="table-wrap">
+              <table class="policy-table">
+                <thead>
+                  <tr><th>Agent / Service</th><th>Target</th><th>Allowed</th><th>Denied</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Support Agent</td>
+                    <td>CRM <code>/customers/{id}</code></td>
+                    <td><span class="tag-allow">GET</span></td>
+                    <td><span class="tag-deny">DELETE</span></td>
+                  </tr>
+                  <tr>
+                    <td>Coding Agent</td>
+                    <td>Staging API</td>
+                    <td><span class="tag-allow">GET / POST</span></td>
+                    <td><span class="tag-deny">Production</span></td>
+                  </tr>
+                  <tr>
+                    <td>Finance Agent</td>
+                    <td>Payments API</td>
+                    <td><span class="tag-allow">GET</span></td>
+                    <td><span class="tag-deny">Refund / Delete</span></td>
+                  </tr>
+                  <tr>
+                    <td>MCP Tool</td>
+                    <td>Git service</td>
+                    <td><span class="tag-allow">Read repository X</span></td>
+                    <td><span class="tag-deny">Write repository Y</span></td>
+                  </tr>
+                  <tr>
+                    <td>Internal Service A</td>
+                    <td>Service B</td>
+                    <td><span class="tag-allow">Specific endpoint</span></td>
+                    <td><span class="tag-deny">Entire API surface</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-      <div class="disclaimer">
-        <strong>Marketing claim discipline.</strong> This report selects the strongest defensible incidents from our research set for ZTeasy positioning. Avoid treating "ZTeasy would have prevented the breach" as an absolute claim unless the exact policy configuration has been reproduced against the incident. The credible framing is that a ZTeasy policy could have blocked the specific unauthorized service-to-service or API action that enabled the attack's next stage — which is the product's actual value: deterministic enforcement of least privilege at the API boundary.
+            <div class="disclaimer">
+              <strong>Marketing claim discipline.</strong> This report selects the strongest defensible incidents from our research set for ZTeasy positioning. Avoid treating "ZTeasy would have prevented the breach" as an absolute claim unless the exact policy configuration has been reproduced against the incident. The credible framing is that a ZTeasy policy could have blocked the specific unauthorized service-to-service or API action that enabled the attack's next stage — which is the product's actual value: deterministic enforcement of least privilege at the API boundary.
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

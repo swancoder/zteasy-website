@@ -407,34 +407,79 @@ body.nav-open .nav-mobile { display: flex; }
   margin-top: 8px;
 }
 
-/* Threat research TOC */
-.toc-strip {
+/* Threat research: sidebar + content layout */
+.research-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.research-content { min-width: 0; }
+.research-block {
+  margin-top: 56px;
+  padding-top: 56px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 96px;
+}
+.sidebar-sticky {
   position: sticky;
-  top: 73px;
-  z-index: 50;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 0;
+  top: 96px;
+  max-height: calc(100vh - 128px);
+  overflow-y: auto;
 }
-.toc-scroll {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 2px;
+.sidebar-title {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  font-weight: 700;
+  margin-bottom: 14px;
 }
-.toc-scroll a {
-  flex-shrink: 0;
-  font-size: 0.82rem;
+.sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+.sidebar-nav a {
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
   color: var(--text-muted);
-  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 2px solid transparent;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
-.toc-scroll a:hover { border-color: var(--blue-600); color: var(--blue-600); }
-.toc-scroll a.cat2 { border-color: rgba(109,79,209,0.3); }
-.toc-scroll a.cat2:hover { border-color: var(--violet); color: var(--violet); }
+.sidebar-nav a:hover, .sidebar-nav a.active { color: var(--blue-600); background: var(--blue-50); border-left-color: var(--blue-600); }
+.sidebar-nav a.cat2:hover, .sidebar-nav a.cat2.active { color: var(--violet); background: var(--violet-bg); border-left-color: var(--violet); }
+.sidebar-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue-600);
+  font-weight: 700;
+  margin: 18px 0 6px;
+  padding: 0 12px;
+}
+.sidebar-label:first-child { margin-top: 0; }
+.sidebar-label.cat2 { color: var(--violet); }
+.sidebar-divider { height: 1px; background: var(--border); margin: 14px 8px; }
+
+@media (max-width: 900px) {
+  .research-layout { grid-template-columns: 1fr; }
+  .research-sidebar {
+    position: sticky;
+    top: 65px;
+    z-index: 40;
+    background: rgba(247, 249, 252, 0.94);
+    backdrop-filter: blur(6px);
+    margin: 0 -24px 24px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-sticky { position: static; max-height: none; }
+  .sidebar-title { display: none; }
+  .sidebar-nav { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 2px; }
+  .sidebar-nav a { flex-shrink: 0; white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; }
+  .sidebar-nav a:hover, .sidebar-nav a.active { border-color: var(--blue-600); }
+  .sidebar-nav a.cat2:hover, .sidebar-nav a.cat2.active { border-color: var(--violet); }
+  .sidebar-label, .sidebar-divider { display: none; }
+}
 
 /* Category badges */
 .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -446,7 +491,7 @@ body.nav-open .nav-mobile { display: flex; }
 .incident-category { margin-bottom: 64px; }
 .incident-category-head { margin-bottom: 28px; }
 .incident {
-  scroll-margin-top: 150px;
+  scroll-margin-top: 96px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -591,6 +636,7 @@ table.policy-table tr:last-child td { border-bottom: none; }
 /* Responsive */
 @media (max-width: 900px) {
   .nav-links { display: none; }
+  .nav-github { display: none; }
   .nav-toggle { display: inline-flex; }
   .hero-grid { grid-template-columns: 1fr; }
   .stat-strip { grid-template-columns: repeat(2, 1fr); }
