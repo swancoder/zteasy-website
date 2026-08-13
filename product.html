@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — ZTeasy</title>
+<meta name="description" content="How ZTeasy enforces Zero Trust: JWT identity, YAML policy, mTLS, on-behalf-of delegation, and AI/MCP agent tool authorization.">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><img src="assets/logo-mark.svg" alt="" class="brand-mark">ZTeasy</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="product.html" class="active">Product</a>
+      <a href="threat-research.html">Threat Research</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-github" href="https://github.com/swancoder/ZTeasy" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+  </nav>
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="product.html">Product</a>
+    <a href="threat-research.html">Threat Research</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://github.com/swancoder/ZTeasy" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Product</span>
+      <h1>A deterministic policy layer between every caller and every API</h1>
+      <p class="lede">ZTeasy doesn't ask a model, a mesh sidecar, or an implicit network boundary to decide what's allowed. Every request — from a human, a service, or an AI agent — is checked against one explicit, auditable policy document before it reaches its target.</p>
+    </div>
+  </section>
+
+  <!-- Trust questions -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head left">
+        <span class="eyebrow">The trust chain</span>
+        <h2>Seven questions, answered on every request</h2>
+        <p class="lede">The same model applies whether the caller is an interactive user, an internal service, an AI agent, or a human operator managing policy itself.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">1</div>
+        <div>
+          <h3>Who is the user?</h3>
+          <p>A Keycloak-issued JWT (RS256) is required and cryptographically validated at the gateway before anything else happens.</p>
+          <span class="pillar-meta">Identity Provider — Keycloak</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">2</div>
+        <div>
+          <h3>Is the user allowed to do this?</h3>
+          <p>The user's realm role is matched against <code>users2service</code> rules in a single YAML policy document. No match means deny — there is no implicit-allow fallback.</p>
+          <span class="pillar-meta">users2service policy</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">3</div>
+        <div>
+          <h3>Who is the internal caller?</h3>
+          <p>Every hop between services presents a client certificate signed by ZTeasy's own CA. A service that can't prove its certificate never completes the TLS handshake, let alone the request.</p>
+          <span class="pillar-meta">mTLS</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">4</div>
+        <div>
+          <h3>On whose behalf is this call being made?</h3>
+          <p>The gateway mints a signed, 30-second on-behalf-of token (HMAC-SHA256) that travels with the request. Downstream services validate the signature and expiry rather than trusting a forwarded header.</p>
+          <span class="pillar-meta">OBO delegation</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">5</div>
+        <div>
+          <h3>May this service call that service?</h3>
+          <p>Service-to-service traffic (a client credential rather than a human user) is checked against its own <code>service2service</code> rule set — a compromised service account still can't reach APIs it was never granted.</p>
+          <span class="pillar-meta">service2service policy</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">6</div>
+        <div>
+          <h3>May this AI agent call this tool?</h3>
+          <p>Every MCP tool call is matched against <code>agentMcpToolCalls</code> rules by agent identity and tool name before the backend agent server ever sees it. See <a href="#ai-agents" style="color:var(--blue-600); font-weight:600;">AI &amp; MCP policy</a> below.</p>
+          <span class="pillar-meta">agentMcpToolCalls policy</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">7</div>
+        <div>
+          <h3>May this operator see or change policy?</h3>
+          <p>The Admin Console itself is policy-gated — an operator JWT needs the <code>ADMIN</code> role to view or reload the active policy set, audited the same way as every other request.</p>
+          <span class="pillar-meta">Admin Console</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Policy engine -->
+  <section id="policy-engine" class="section">
+    <div class="container">
+      <div class="hero-grid" style="align-items:center;">
+        <div>
+          <span class="eyebrow">Policy engine</span>
+          <h2>One YAML file. The sole source of truth.</h2>
+          <p class="lede">No database fallback, no implicit defaults hiding in code. Every rule — for users, services, and AI agents — lives in one version-controllable document, validated at load and hot-reloadable with zero downtime.</p>
+          <ul style="color:var(--text-muted); padding-left:20px; line-height:1.9;">
+            <li><strong style="color:var(--text);">Deny always wins</strong> — an explicit DENY overrides any ALLOW, regardless of priority.</li>
+            <li><strong style="color:var(--text);">Deny by default</strong> — a rule with no match is rejected, not permitted.</li>
+            <li><strong style="color:var(--text);">Hot reload</strong> — push a policy change and reload without restarting the gateway; an invalid file keeps the previous policy active.</li>
+            <li><strong style="color:var(--text);">Identity-aware sources</strong> — rules can target a role, user, group, or client synced live from your identity provider.</li>
+          </ul>
+        </div>
+        <div class="code-panel">
+          <pre><span class="tok-com"># one rule shape, reused across every category</span>
+<span class="tok-key">users2service</span>:
+  - <span class="tok-key">id</span>: <span class="tok-str">u2s-user-write-service-a</span>
+    <span class="tok-key">effect</span>: <span class="tok-str">ALLOW</span>
+    <span class="tok-key">source</span>: <span class="tok-str">role:USER</span>
+    <span class="tok-key">target</span>: <span class="tok-str">service-a</span>
+    <span class="tok-key">pathPattern</span>: <span class="tok-str">"/api/v1/service-a/**"</span>
+    <span class="tok-key">methods</span>: <span class="tok-str">"POST"</span>
+
+<span class="tok-key">service2service</span>:
+  - <span class="tok-key">id</span>: <span class="tok-str">s2s-a-to-b-restricted</span>
+    <span class="tok-key">effect</span>: <span class="tok-str">DENY</span>
+    <span class="tok-key">source</span>: <span class="tok-str">client:service-a</span>
+    <span class="tok-key">target</span>: <span class="tok-str">service-b</span>
+    <span class="tok-key">pathPattern</span>: <span class="tok-str">"/restricted/**"</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI / MCP -->
+  <section id="ai-agents" class="section section-navy">
+    <div class="container">
+      <div class="section-head" style="max-width:720px;">
+        <span class="eyebrow" style="background:rgba(109,79,209,0.18); color:#c3b3f7;">AI &amp; MCP</span>
+        <h2>An AI agent's permissions, not its intentions, decide what it can do</h2>
+        <p>A model can be persuaded, manipulated, or simply mistaken about whether an action is authorized. ZTeasy doesn't rely on the model to police itself — it enforces policy outside the model, on every tool call.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.14);">
+          <h3 style="color:#fff;">Every tool call is intercepted</h3>
+          <p style="color:rgba(255,255,255,0.7);">ZTeasy's MCP proxy sits between the agent and its backend tool server, evaluating each <code style="color:#c3b3f7;">tools/call</code> request before it's forwarded — a denial never reaches the tool.</p>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.14);">
+          <h3 style="color:#fff;">Per-agent, per-tool grants</h3>
+          <p style="color:rgba(255,255,255,0.7);">Agent identity comes from its own OAuth2 client-credentials token, not a shared API key — so one agent's grants never leak into another's.</p>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.14);">
+          <h3 style="color:#fff;">Denied by default</h3>
+          <p style="color:rgba(255,255,255,0.7);">No matching rule means no access — an agent with a broad credential still can't discover its way into an ungranted tool.</p>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:32px;">
+        <a href="threat-research.html#category-2" class="btn btn-secondary" style="background:transparent; border-color:rgba(255,255,255,0.3); color:#fff;">See the AI-agent incidents this addresses →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Ops / visibility -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Visibility &amp; operations</span>
+        <h2>Policy you can see, reload, and audit — not policy you have to trust</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>Admin Console</h3>
+          <p>A web dashboard for the active policy set, audit trail, synced identities, and the service/agent registry — no redeploy to inspect what's enforced right now.</p>
+        </div>
+        <div class="card">
+          <h3>Audit trail</h3>
+          <p>Every allowed or denied request is written asynchronously with a distributed trace ID, so one call can be followed end-to-end across every hop.</p>
+        </div>
+        <div class="card">
+          <h3>Identity sync</h3>
+          <p>Users, groups, roles, and OIDC clients sync from your identity provider on a schedule, so policy rules can reference live identities instead of guessing at names.</p>
+        </div>
+        <div class="card">
+          <h3>Service registry</h3>
+          <p>REST services and MCP agents are onboarded, auto-discovered, and health-monitored centrally — routing follows the registry, not hardcoded config.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Under the hood</span>
+        <h2>Built to be read, not just trusted</h2>
+        <p class="lede" style="margin:0 auto;">Every trust decision is implemented explicitly in application code — no service mesh, no sidecar hiding the logic. The full source is open on GitHub.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card"><h3 style="font-size:1.05rem;">Java 21 + Spring WebFlux</h3><p>Reactive gateway and downstream services.</p></div>
+        <div class="card"><h3 style="font-size:1.05rem;">Keycloak (OIDC)</h3><p>Identity provider for users, services, and agents.</p></div>
+        <div class="card"><h3 style="font-size:1.05rem;">PostgreSQL + R2DBC</h3><p>Async audit trail, identity cache, service registry.</p></div>
+        <div class="card"><h3 style="font-size:1.05rem;">mTLS everywhere</h3><p>Hot-swappable certificates for every internal hop.</p></div>
+        <div class="card"><h3 style="font-size:1.05rem;">React + TypeScript</h3><p>The Admin Console, policy-gated like everything else.</p></div>
+        <div class="card"><h3 style="font-size:1.05rem;">Kotlin AI copilot</h3><p>A policy-auditor agent that reviews your own YAML rules.</p></div>
+        <div class="card"><h3 style="font-size:1.05rem;">YAML policy engine</h3><p>Version-controlled, hot-reloadable, no DB fallback.</p></div>
+        <div class="card"><h3 style="font-size:1.05rem;">MIT licensed</h3><p>Read the source, run it yourself, adapt it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Explore the reference implementation</h2>
+        <p>The full architecture, ADRs, and technical specification are documented alongside the code.</p>
+        <div class="hero-actions">
+          <a href="https://github.com/swancoder/ZTeasy" target="_blank" rel="noopener" class="btn btn-primary btn-lg">View on GitHub</a>
+          <a href="contact.html" class="btn btn-secondary btn-lg" style="background:transparent; border-color:rgba(255,255,255,0.3); color:#fff;">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/logo-mark.svg" class="brand-mark" alt="">ZTeasy</div>
+        <p>Zero Trust policy enforcement for internal APIs, service-to-service calls, and AI/MCP agent tool access. Authentication proves identity — ZTeasy decides what that identity is allowed to do next.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="product.html">How it works</a>
+        <a href="product.html#policy-engine">YAML policy engine</a>
+        <a href="product.html#ai-agents">AI / MCP agent policy</a>
+        <a href="https://github.com/swancoder/ZTeasy" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="threat-research.html">Threat research</a>
+        <a href="threat-research.html#findings">Cross-case findings</a>
+        <a href="https://github.com/swancoder/ZTeasy/blob/main/docs/SPECS.md" target="_blank" rel="noopener">Technical spec</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="contact.html">Contact</a>
+        <a href="mailto:hello@zteasy.tech">hello@zteasy.tech</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ZTeasy. MIT-licensed reference implementation.</span>
+      <span>Built to demonstrate Zero Trust — verify against your own policy configuration before relying on it.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

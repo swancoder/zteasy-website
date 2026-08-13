@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZTeasy — Zero Trust Authorization for APIs and AI Agents</title>
+<meta name="description" content="ZTeasy is a Zero Trust policy gateway that enforces identity-aware authorization on every internal API call, service-to-service request, and AI/MCP agent tool call.">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><img src="assets/logo-mark.svg" alt="" class="brand-mark">ZTeasy</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="product.html">Product</a>
+      <a href="threat-research.html">Threat Research</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-github" href="https://github.com/swancoder/ZTeasy" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+  </nav>
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="product.html">Product</a>
+    <a href="threat-research.html">Threat Research</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://github.com/swancoder/ZTeasy" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Zero Trust for APIs &amp; AI Agents</span>
+          <h1>Authentication proves who they are. ZTeasy decides what they're allowed to do next.</h1>
+          <p class="lede">ZTeasy is a Zero Trust policy gateway that sits in front of every internal API call, service-to-service request, and AI/MCP agent tool call — so a stolen token, a stale credential, or a manipulated model can never become unrestricted access.</p>
+          <div class="hero-actions">
+            <a href="product.html" class="btn btn-primary btn-lg">See how it works</a>
+            <a href="threat-research.html" class="btn btn-secondary btn-lg">Read the threat research</a>
+          </div>
+          <p class="hero-note">Open-source, MIT-licensed reference implementation · Java 21 · Keycloak · mTLS · YAML policy engine</p>
+        </div>
+        <div class="code-panel">
+          <pre><span class="tok-com"># zte-policies.yaml — one rule, explicit and auditable</span>
+<span class="tok-key">schemaVersion</span>: 1
+<span class="tok-key">agentMcpToolCalls</span>:
+  - <span class="tok-key">id</span>: <span class="tok-str">agent-support-read-only</span>
+    <span class="tok-key">effect</span>: <span class="tok-str">ALLOW</span>
+    <span class="tok-key">source</span>: <span class="tok-str">client:support-agent</span>
+    <span class="tok-key">target</span>: <span class="tok-str">crm.get_customer</span>
+  - <span class="tok-key">id</span>: <span class="tok-str">agent-support-no-delete</span>
+    <span class="tok-key">effect</span>: <span class="tok-str">DENY</span>
+    <span class="tok-key">source</span>: <span class="tok-str">client:support-agent</span>
+    <span class="tok-key">target</span>: <span class="tok-str">crm.delete_*</span>
+
+<span class="tok-com"># deny always wins — no match, no exception</span></pre>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-num">37M</div>
+          <div class="stat-label">Accounts exposed after one ex-employee credential stayed valid for months</div>
+          <div class="stat-source">Coupang, Nov 2025</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3,800</div>
+          <div class="stat-label">Internal repos exfiltrated via one compromised developer endpoint</div>
+          <div class="stat-source">GitHub, May 2026</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">~9 sec</div>
+          <div class="stat-label">For an AI coding agent to find a token and delete a production database</div>
+          <div class="stat-source">PocketOS, Apr 2026</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">700+</div>
+          <div class="stat-label">Organizations breached through one over-trusted AI integration's OAuth tokens</div>
+          <div class="stat-source">Salesloft Drift, Aug 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The pattern</span>
+        <h2>The perimeter didn't fail. Authorization was never checked.</h2>
+        <p class="lede" style="margin:0 auto;">Across the incidents in our <a href="threat-research.html" style="color:var(--blue-600); font-weight:600;">threat research</a>, the common failure isn't a broken firewall — it's a valid identity, token, or AI agent that was implicitly trusted to reach far more than it needed to.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Authentication is not authorization</h3>
+          <p>A valid credential proves identity — it doesn't define what that identity may touch. Every request needs an explicit, separate authorization decision.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3>Internal traffic isn't implicitly safe</h3>
+          <p>Once an attacker is inside, the only question that matters is "what can this identity reach next?" That's an authorization problem, not a network-perimeter one.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          </div>
+          <h3>AI agents multiply the blast radius</h3>
+          <p>An MCP-connected agent can acquire tools across CRM, cloud infra, code, and payments. Each tool expands what a manipulated model can attempt — unless it's explicitly constrained.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How ZTeasy enforces it</span>
+        <h2>Every request answers explicit questions before it's allowed through</h2>
+        <p class="lede" style="margin:0 auto;">One policy model, applied identically to interactive users, internal services, and AI agents.</p>
+      </div>
+      <div class="chain">
+        <span class="chain-step">Identity</span><span class="chain-arrow">→</span>
+        <span class="chain-step">Agent / Service</span><span class="chain-arrow">→</span>
+        <span class="chain-step">Target</span><span class="chain-arrow">→</span>
+        <span class="chain-step">Resource</span><span class="chain-arrow">→</span>
+        <span class="chain-step">HTTP Method</span><span class="chain-arrow">→</span>
+        <span class="chain-step">Policy</span><span class="chain-arrow">→</span>
+        <span class="chain-step">API</span>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>Who is the user?</h3>
+          <p>Keycloak-issued JWT (RS256), validated at the gateway on every request.</p>
+        </div>
+        <div class="card">
+          <h3>Is it allowed?</h3>
+          <p>A single YAML policy document — hot-reloadable, deny-by-default, deny always wins.</p>
+        </div>
+        <div class="card">
+          <h3>Who's the internal caller?</h3>
+          <p>mTLS client certificates verify every service-to-service hop, not just the edge.</p>
+        </div>
+        <div class="card">
+          <h3>On whose behalf?</h3>
+          <p>A signed, short-lived on-behalf-of token carries user context through the call chain.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:36px;">
+        <a href="product.html" class="btn btn-secondary">Explore the full policy model →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Positioning -->
+  <section class="section section-navy">
+    <div class="container">
+      <div class="positioning">
+        <blockquote>&ldquo;Don't try to make the AI perfectly trustworthy. Make the AI's permissions impossible to exceed.&rdquo;</blockquote>
+        <cite>— ZTeasy Threat Research, 2026</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- REST + AI -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">One policy engine, two traffic types</span>
+        <h2>Built for internal APIs and AI/MCP agents alike</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge-cat1" style="margin-bottom:16px;">REST &amp; service-to-service</span>
+          <h3>Service-to-service policy</h3>
+          <p>Every gateway-routed REST call is checked against who the caller is (user or service credential), what it's targeting, which path, and which HTTP method — with mTLS proving the internal caller's identity at every hop.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-cat2" style="margin-bottom:16px;">AI &amp; MCP</span>
+          <h3>AI agent &amp; MCP tool policy</h3>
+          <p>The MCP proxy intercepts every tool call before it reaches a backend agent server, matching the caller's identity against per-agent, per-tool allow/deny rules. A denial never reaches the tool — regardless of what the model believes it's authorized to do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>See exactly which breach patterns ZTeasy addresses</h2>
+        <p>Ten real-world incidents, mapped to the specific policy that could have blocked the next step of the attack.</p>
+        <div class="hero-actions">
+          <a href="threat-research.html" class="btn btn-primary btn-lg">Read the threat research</a>
+          <a href="contact.html" class="btn btn-secondary btn-lg" style="background:transparent; border-color:rgba(255,255,255,0.3); color:#fff;">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/logo-mark.svg" class="brand-mark" alt="">ZTeasy</div>
+        <p>Zero Trust policy enforcement for internal APIs, service-to-service calls, and AI/MCP agent tool access. Authentication proves identity — ZTeasy decides what that identity is allowed to do next.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="product.html">How it works</a>
+        <a href="product.html#policy-engine">YAML policy engine</a>
+        <a href="product.html#ai-agents">AI / MCP agent policy</a>
+        <a href="https://github.com/swancoder/ZTeasy" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="threat-research.html">Threat research</a>
+        <a href="threat-research.html#findings">Cross-case findings</a>
+        <a href="https://github.com/swancoder/ZTeasy/blob/main/docs/SPECS.md" target="_blank" rel="noopener">Technical spec</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="contact.html">Contact</a>
+        <a href="mailto:hello@zteasy.tech">hello@zteasy.tech</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ZTeasy. MIT-licensed reference implementation.</span>
+      <span>Built to demonstrate Zero Trust — verify against your own policy configuration before relying on it.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
